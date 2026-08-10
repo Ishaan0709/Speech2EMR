@@ -1,0 +1,19 @@
+scipy
+numpy
+faster-whisper
+soundfile
+av
+openai
+fastapi
+uvicorn
+websockets
+aiortc
+python-dotenv
+reportlab
+supabase
+httpx
+# Speaker diarization
+pyannote.audio
+speechbrain
+torch
+torchaudio

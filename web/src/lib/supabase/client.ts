@@ -1,0 +1,14 @@
+import { createBrowserClient } from "@supabase/ssr";
+import { isSupabaseConfigured } from "@/lib/demo-mode";
+
+export function createClient() {
+  if (!isSupabaseConfigured()) {
+    throw new Error("SUPABASE_NOT_CONFIGURED");
+  }
+  return createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  );
+}
+
+export const DEMO_CLINIC_ID = "00000000-0000-0000-0000-000000000001";

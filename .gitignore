@@ -1,0 +1,45 @@
+# Environment
+.env
+.env.*
+!.env.example
+!**/.env.local.example
+*.env.local
+backend/.env
+web/.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+*.egg-info/
+.eggs/
+
+# Data & Logs
+backend/records/
+backend/backend/records/
+backend/debug_audio/
+debug_audio/
+data/
+*.log
+
+# Next.js
+web/.next/
+
+# Distribution
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Dependencies
+node_modules/

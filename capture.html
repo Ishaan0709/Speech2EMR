@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Speech2EMR Audio Capture</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #f8fafc 0%, #e0f2f1 100%);
+        min-height: 100vh;
+        padding: 16px;
+        color: #1e293b;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .logo {
+        width: 36px; height: 36px;
+        background: #0d9488;
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        color: white; font-size: 18px;
+      }
+      .header h1 { font-size: 15px; font-weight: 700; }
+      .header p { font-size: 11px; color: #64748b; }
+      .session-card {
+        background: white;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 12px;
+        border: 1px solid #e2e8f0;
+      }
+      .session-card .label { font-size: 10px; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.05em; }
+      .session-card .value { font-size: 14px; font-weight: 600; margin-top: 2px; }
+      .status-row { display: flex; gap: 8px; margin-bottom: 12px; }
+      .badge {
+        font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 500;
+      }
+      .badge-live { background: #fef2f2; color: #dc2626; animation: pulse 2s infinite; }
+      .badge-idle { background: #f1f5f9; color: #64748b; }
+      .badge-connected { background: #ecfdf5; color: #059669; }
+      .badge-disconnected { background: #fff7ed; color: #ea580c; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+      .timer { font-size: 22px; font-weight: 700; text-align: center; margin: 8px 0 16px; font-variant-numeric: tabular-nums; color: #0d9488; }
+      .btn-row { display: flex; gap: 8px; margin-bottom: 10px; }
+      button {
+        flex: 1; padding: 10px; border: none; border-radius: 10px;
+        font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+      }
+      #start { background: #0d9488; color: white; }
+      #start:hover { background: #0f766e; }
+      #stop { background: #fee2e2; color: #dc2626; }
+      #stop:hover { background: #fecaca; }
+      #muteMicBtn {
+        width: 100%; margin-bottom: 12px;
+        background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;
+      }
+      #muteMicBtn.muted { background: #fef3c7; color: #d97706; border-color: #fde68a; }
+      .level-group { margin-bottom: 10px; }
+      .level-label { font-size: 11px; color: #64748b; margin-bottom: 4px; display: flex; justify-content: space-between; }
+      .level-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+      .level-fill { height: 100%; border-radius: 4px; transition: width 0.08s; width: 0%; }
+      #systemBar { background: #10b981; }
+      #micBar { background: #3b82f6; }
+      #log { font-size: 11px; color: #64748b; text-align: center; margin-top: 8px; }
+      .hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo">+</div>
+      <div>
+        <h1>Speech2EMR Capture</h1>
+        <p>Meet / Zoom audio streaming</p>
+      </div>
+    </div>
+
+    <div class="session-card" id="sessionInfo">
+      <div class="label">Consultation ID</div>
+      <input id="consultationInput" type="text" placeholder="Paste consultation UUID" style="width:100%;margin-top:4px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;" />
+      <div class="label" style="margin-top:8px">Patient</div>
+      <div class="value" id="patientName">—</div>
+      <div class="label" style="margin-top:8px">Specialty</div>
+      <div class="value" id="templateName">—</div>
+    </div>
+
+    <div class="status-row">
+      <span class="badge badge-idle" id="captureBadge">Idle</span>
+      <span class="badge badge-disconnected" id="wsBadge">Disconnected</span>
+    </div>
+
+    <div class="timer" id="timer">0:00</div>
+
+    <div class="btn-row">
+      <button id="start">Start Capture</button>
+      <button id="stop">Stop</button>
+    </div>
+    <button id="muteMicBtn">Mic ON — Doctor audio</button>
+
+    <div class="level-group">
+      <div class="level-label"><span>Patient (System Audio)</span><span id="systemPct">0%</span></div>
+      <div class="level-bar"><div class="level-fill" id="systemBar"></div></div>
+    </div>
+    <div class="level-group">
+      <div class="level-label"><span>Doctor (Microphone)</span><span id="micPct">0%</span></div>
+      <div class="level-bar"><div class="level-fill" id="micBar"></div></div>
+    </div>
+
+    <div id="log">Ready — click Start to capture tab audio</div>
+
+    <audio id="playback" class="hidden"></audio>
+    <audio id="micTest" autoplay muted class="hidden"></audio>
+    <select id="playbackMode" class="hidden"><option value="combined">Combined</option></select>
+
+    <script src="capture.js"></script>
+  </body>
+</html>

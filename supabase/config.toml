@@ -1,0 +1,8 @@
+# Supabase local config — linked project: equzyvdjpwtafxbaeigc
+project_id = "equzyvdjpwtafxbaeigc"
+
+[api]
+enabled = true
+
+[db]
+port = 54322
